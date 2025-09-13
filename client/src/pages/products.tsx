@@ -82,8 +82,6 @@ export default function Products() {
               </SelectTrigger>
               <SelectContent className="bg-gray-700 border-gray-600">
                 <SelectItem value="all">Todas as Categorias</SelectItem>
-                <SelectItem value="lingerie">Lingerie</SelectItem>
-                <SelectItem value="moda-praia">Moda Praia</SelectItem>
                 {categories.map((category) => (
                   <SelectItem key={category.id} value={category.id.toString()}>
                     {category.name}
