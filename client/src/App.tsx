@@ -7,6 +7,7 @@ import { AuthProvider } from "@/hooks/use-auth";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import Home from "@/pages/home";
+import Products from "@/pages/products";
 import Category from "@/pages/category";
 import ProductDetail from "@/pages/product-detail";
 import FAQ from "@/pages/faq";
@@ -19,6 +20,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/produtos" component={Products} />
       <Route path="/categoria/:slug" component={Category} />
       <Route path="/produto/:slug" component={ProductDetail} />
       <Route path="/faq" component={FAQ} />

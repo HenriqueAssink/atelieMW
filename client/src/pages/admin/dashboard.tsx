@@ -1,10 +1,13 @@
-import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useAuth } from "@/hooks/use-auth";
+import { useToast } from "@/hooks/use-toast";
 import ProductForm from "@/components/admin/product-form";
 import { CategoryManagement } from "@/components/admin/category-management";
 import { Package, Users, ShoppingCart, FileText, LogOut, Edit, Trash2, Plus } from "lucide-react";
@@ -13,6 +16,11 @@ import type { Product, Category, Order } from "@shared/schema";
 export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const { user, logout } = useAuth();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [isProductFormOpen, setIsProductFormOpen] = useState(false);
 
   const { data: products = [] } = useQuery<Product[]>({
     queryKey: ["/api/products"],
@@ -26,6 +34,35 @@ export default function AdminDashboard() {
     queryKey: ["/api/orders"],
   });
 
+  const deleteProductMutation = useMutation({
+    mutationFn: async (productId: number) => {
+      const response = await fetch(`/api/products/${productId}`, {
+        method: "DELETE",
+        headers: {
+          "Authorization": `Bearer ${localStorage.getItem("admin_token")}`
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error("Falha ao deletar produto");
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/products"] });
+      toast({
+        title: "Sucesso",
+        description: "Produto deletado com sucesso!"
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Erro",
+        description: "Falha ao deletar produto",
+        variant: "destructive"
+      });
+    }
+  });
+
   if (!user) {
     setLocation("/admin/login");
     return null;
@@ -34,6 +71,27 @@ export default function AdminDashboard() {
   const handleLogout = () => {
     logout();
     setLocation("/admin/login");
+  };
+
+  const handleEditProduct = (product: Product) => {
+    setSelectedProduct(product);
+    setIsProductFormOpen(true);
+  };
+
+  const handleNewProduct = () => {
+    setSelectedProduct(null);
+    setIsProductFormOpen(true);
+  };
+
+  const handleDeleteProduct = (productId: number) => {
+    if (confirm("Tem certeza que deseja deletar este produto?")) {
+      deleteProductMutation.mutate(productId);
+    }
+  };
+
+  const handleProductFormClose = () => {
+    setIsProductFormOpen(false);
+    setSelectedProduct(null);
   };
 
   const getStatusBadge = (status: string) => {
@@ -151,10 +209,26 @@ export default function AdminDashboard() {
               <CardHeader>
                 <div className="flex justify-between items-center">
                   <CardTitle className="text-gold">Gerenciar Produtos</CardTitle>
-                  <Button className="bg-gold text-charcoal hover:bg-yellow-300">
-                    <Plus className="w-4 h-4 mr-2" />
-                    Adicionar Produto
-                  </Button>
+                  <Dialog open={isProductFormOpen} onOpenChange={setIsProductFormOpen}>
+                    <DialogTrigger asChild>
+                      <Button onClick={handleNewProduct} className="bg-gold text-charcoal hover:bg-yellow-300">
+                        <Plus className="w-4 h-4 mr-2" />
+                        Adicionar Produto
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-gray-800 border-gray-600">
+                      <DialogHeader>
+                        <DialogTitle className="text-gold">
+                          {selectedProduct ? "Editar Produto" : "Novo Produto"}
+                        </DialogTitle>
+                      </DialogHeader>
+                      <ProductForm 
+                        product={selectedProduct || undefined}
+                        onSuccess={handleProductFormClose}
+                        onCancel={handleProductFormClose}
+                      />
+                    </DialogContent>
+                  </Dialog>
                 </div>
               </CardHeader>
               <CardContent>
@@ -165,6 +239,7 @@ export default function AdminDashboard() {
                         <th className="pb-4 text-gold">Nome</th>
                         <th className="pb-4 text-gold">Categoria</th>
                         <th className="pb-4 text-gold">Status</th>
+                        <th className="pb-4 text-gold">Destaque</th>
                         <th className="pb-4 text-gold">Ações</th>
                       </tr>
                     </thead>
@@ -181,11 +256,28 @@ export default function AdminDashboard() {
                             </Badge>
                           </td>
                           <td className="py-4">
+                            {product.featured && (
+                              <Badge className="bg-gold text-charcoal">
+                                Destaque
+                              </Badge>
+                            )}
+                          </td>
+                          <td className="py-4">
                             <div className="flex space-x-2">
-                              <Button size="sm" variant="ghost" className="text-gold hover:text-yellow-300">
+                              <Button 
+                                size="sm" 
+                                variant="ghost" 
+                                className="text-gold hover:text-yellow-300"
+                                onClick={() => handleEditProduct(product)}
+                              >
                                 <Edit className="w-4 h-4" />
                               </Button>
-                              <Button size="sm" variant="ghost" className="text-red-400 hover:text-red-300">
+                              <Button 
+                                size="sm" 
+                                variant="ghost" 
+                                className="text-red-400 hover:text-red-300"
+                                onClick={() => handleDeleteProduct(product.id)}
+                              >
                                 <Trash2 className="w-4 h-4" />
                               </Button>
                             </div>

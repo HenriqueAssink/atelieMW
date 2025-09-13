@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import ProductCard from "@/components/product-card";
 import { Link } from "wouter";
-import { ArrowRight, Scissors, Heart, Star } from "lucide-react";
+import { ArrowRight, Scissors, Ruler, Phone, Gift } from "lucide-react";
 import type { Category, Product } from "@shared/schema";
 
 export default function Home() {
@@ -24,9 +24,10 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center">
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat hero-overlay"
+          className="absolute inset-0 bg-center bg-no-repeat hero-overlay"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')`
+            backgroundImage: `url("https://i.imgur.com/PQvxyEL.png")`,
+            backgroundSize: "100% 100%"
           }}
         />
         
@@ -61,6 +62,35 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Featured Products Section */}
+          <section className="py-20 bg-charcoal">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6 text-gold">
+                  Produtos em Destaque
+                </h2>
+                <p className="text-xl text-light-gray max-w-3xl mx-auto">
+                  Conheça alguns dos nossos modelos mais exclusivos
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                {featuredProducts.slice(0, 4).map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+
+              <div className="text-center">
+                <Link href="/produtos">
+                  <Button size="lg" className="bg-gold text-charcoal hover:bg-yellow-300 font-semibold text-lg px-8 py-4">
+                    Ver Todos os Produtos
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+        </section>
 
       {/* About Section */}
       <section className="py-20 bg-gradient-to-b from-charcoal to-gray-800">
@@ -97,7 +127,7 @@ export default function Home() {
             </div>
             <div className="relative">
               <img 
-                src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                src="https://i.imgur.com/TPouT3v.jpeg" 
                 alt="Ateliê de confecção com tecidos e materiais de alta qualidade" 
                 className="rounded-2xl shadow-2xl w-full h-auto"
               />
@@ -106,47 +136,6 @@ export default function Home() {
                 <div className="font-semibold">Confecção Própria</div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Categories Section */}
-      <section className="py-20 bg-charcoal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6 text-gold">
-              Nossas Especialidades
-            </h2>
-            <p className="text-xl text-light-gray max-w-3xl mx-auto">
-              Cada categoria é pensada para valorizar sua beleza natural com peças exclusivas e personalizadas
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            {categories.map((category) => (
-              <Link key={category.id} href={`/categoria/${category.slug}`}>
-                <Card className="group relative overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 hover:scale-105 transition-all duration-500 cursor-pointer border-gray-600">
-                  <div className="relative">
-                    <img 
-                      src={category.slug === 'lingerie' 
-                        ? 'https://images.unsplash.com/photo-1594822113149-ad4e0ac2e7c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600'
-                        : 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600'
-                      }
-                      alt={`Coleção ${category.name}`}
-                      className="w-full h-80 object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/50 to-transparent"></div>
-                    <CardContent className="absolute bottom-0 left-0 p-8">
-                      <h3 className="font-serif text-3xl font-bold mb-3 text-gold">{category.name}</h3>
-                      <p className="text-light-gray mb-4">{category.description}</p>
-                      <div className="inline-flex items-center text-gold font-semibold group-hover:translate-x-2 transition-transform duration-300">
-                        Ver Coleção <ArrowRight className="ml-2 h-4 w-4" />
-                      </div>
-                    </CardContent>
-                  </div>
-                </Card>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
@@ -166,7 +155,7 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-8">
             <div className="text-center group">
               <div className="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                <i className="fas fa-comments text-charcoal text-2xl"></i>
+                <Phone className="text-charcoal text-2x1" />
               </div>
               <h3 className="font-serif text-xl font-bold mb-4 text-gold">1. Contato</h3>
               <p className="text-light-gray">
@@ -176,7 +165,7 @@ export default function Home() {
 
             <div className="text-center group">
               <div className="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                <i className="fas fa-ruler text-charcoal text-2xl"></i>
+                <Ruler className="text-charcoal text-2xl" />
               </div>
               <h3 className="font-serif text-xl font-bold mb-4 text-gold">2. Medidas</h3>
               <p className="text-light-gray">
@@ -196,7 +185,7 @@ export default function Home() {
 
             <div className="text-center group">
               <div className="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                <i className="fas fa-gift text-charcoal text-2xl"></i>
+                <Gift className="fas fa-gift text-charcoal text-2xl"/>
               </div>
               <h3 className="font-serif text-xl font-bold mb-4 text-gold">4. Entrega</h3>
               <p className="text-light-gray">
@@ -207,27 +196,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Products */}
-      {featuredProducts.length > 0 && (
-        <section className="py-20 bg-charcoal">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6 text-gold">
-                Destaques
-              </h2>
-              <p className="text-xl text-light-gray max-w-3xl mx-auto">
-                Confira alguns dos nossos modelos mais populares
-              </p>
-            </div>
-            
-            <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
-              {featuredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      
+      
     </div>
   );
 }

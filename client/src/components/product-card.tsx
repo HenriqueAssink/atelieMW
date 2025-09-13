@@ -41,7 +41,9 @@ export default function ProductCard({ product }: ProductCardProps) {
         <p className="text-medium-gray mb-4 line-clamp-2">
           {product.description || "Peça exclusiva confeccionada sob medida"}
         </p>
-        <Link href={`/produto/${product.slug}`}>
+        <Link href={`/produto/${product.slug}`}
+        onClick={() => window.scrollTo({top:0, behavior:'smooth'})}>
+        
           <Button className="w-full bg-gold text-charcoal hover:bg-yellow-300 font-semibold transition-colors duration-200">
             Ver Detalhes
           </Button>

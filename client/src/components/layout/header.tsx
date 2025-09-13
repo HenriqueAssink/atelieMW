@@ -17,6 +17,7 @@ export default function Header() {
 
   const staticNavigation = [
     { name: "Início", href: "/" },
+    { name: "Produtos", href: "/produtos" },
     { name: "FAQ", href: "/faq" },
     { name: "Contato", href: "/contato" },
   ];
@@ -46,6 +47,7 @@ export default function Header() {
                 {staticNavigation.map((item) => (
                   <NavigationMenuItem key={item.name}>
                     <Link
+                      onClick={() => window.scrollTo({top: 0, behavior : 'smooth'})}
                       href={item.href}
                       className={`transition-colors duration-200 px-3 py-2 ${
                         isActive(item.href)
@@ -58,33 +60,7 @@ export default function Header() {
                   </NavigationMenuItem>
                 ))}
                 
-                {/* Products dropdown */}
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger className="bg-transparent text-white hover:text-gold hover:bg-transparent focus:bg-transparent focus:text-gold data-[state=open]:text-gold data-[state=open]:bg-transparent">
-                    Produtos
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <div className="grid w-[400px] gap-3 p-4 md:w-[300px] lg:w-[400px]">
-                      {categories.map((category) => (
-                        <NavigationMenuLink key={category.slug} asChild>
-                          <Link
-                            href={`/categoria/${category.slug}`}
-                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                          >
-                            <div className="text-sm font-medium leading-none text-gold">
-                              {category.name}
-                            </div>
-                            {category.description && (
-                              <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                                {category.description}
-                              </p>
-                            )}
-                          </Link>
-                        </NavigationMenuLink>
-                      ))}
-                    </div>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
+                
               </NavigationMenuList>
             </NavigationMenu>
           </div>
@@ -135,7 +111,7 @@ export default function Header() {
                   {/* Products section */}
                   <div className="space-y-2">
                     <div className="py-3 px-4 text-gold font-medium flex items-center">
-                      Produtos
+                      Categorias
                       <ChevronDown className="ml-2 h-4 w-4" />
                     </div>
                     <div className="ml-4 space-y-2">

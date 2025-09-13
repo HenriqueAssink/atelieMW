@@ -14,7 +14,18 @@ export async function apiRequest(
 ): Promise<Response> {
   const res = await fetch(url, {
     method,
-    headers: data ? { "Content-Type": "application/json" } : {},
+    headers: {
+      ...(data ? { "Content-Type": "application/json" } : {}),
+      ...(() => {
+        const token = localStorage.getItem("admin_token");
+        if (token) {
+          console.log("Sending request with token:", token);
+          return { "Authorization": `Bearer ${token}` };
+        }
+        console.log("Sending request without token.");
+        return {};
+      })(),
+    },
     body: data ? JSON.stringify(data) : undefined,
     credentials: "include",
   });
