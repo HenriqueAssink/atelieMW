@@ -128,6 +128,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to fetch products" });
     }
   });
+  app.get("/api/admin/products", authenticateAdmin, async (req, res) => {
+  try {
+    const products = await storage.getAllProducts();
+    res.json(products);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to fetch products" });
+  }
+});
+
 
   app.get("/api/products/featured", async (req, res) => {
     try {
@@ -318,6 +327,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+
   const httpServer = createServer(app);
   return httpServer;
 }
+

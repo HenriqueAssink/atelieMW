@@ -194,7 +194,7 @@ export default function AdminDashboard() {
             </TabsTrigger>
             <TabsTrigger value="categories" className="data-[state=active]:bg-gold data-[state=active]:text-charcoal">
               Categorias
-            </TabsTrigger>
+            </TabsTrigger>  
             <TabsTrigger value="content" className="data-[state=active]:bg-gold data-[state=active]:text-charcoal">
               Conteúdo
             </TabsTrigger>

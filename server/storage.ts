@@ -95,6 +95,10 @@ export class DatabaseStorage implements IStorage {
   async getProducts(): Promise<Product[]> {
     return await db.select().from(products).where(eq(products.active, true)).orderBy(desc(products.createdAt));
   }
+  async getAllProducts(): Promise<Product[]> {
+  return await db.select().from(products).orderBy(desc(products.createdAt));
+}
+
 
   async getProductsByCategory(categoryId: number): Promise<Product[]> {
     return await db.select().from(products)
@@ -189,5 +193,6 @@ export class DatabaseStorage implements IStorage {
     await db.delete(faqItems).where(eq(faqItems.id, id));
   }
 }
+
 
 export const storage = new DatabaseStorage();

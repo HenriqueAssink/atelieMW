@@ -93,14 +93,6 @@ export default function Footer() {
         <div className="border-t border-gray-700 mt-8 pt-8 text-center text-medium-gray">
           <p>&copy; {currentYear} Ateliê Márcia Waltrick. Todos os direitos reservados.</p>
           <p className="mt-2 text-sm">Desenvolvido com ❤️ para valorizar sua beleza única</p>
-          <div className="mt-4">
-            <Link 
-              href="/admin/login" 
-              className="text-xs text-gray-500 hover:text-gold transition-colors duration-200"
-            >
-              Área Administrativa
-            </Link>
-          </div>
         </div>
       </div>
     </footer>

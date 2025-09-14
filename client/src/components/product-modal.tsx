@@ -80,21 +80,6 @@ export default function ProductModal({ product, children }: ProductModalProps) {
               e aos detalhes que fazem toda a diferença.`}
             </p>
             
-            <div className="mb-6">
-              <h3 className="font-semibold text-gold mb-3 flex items-center">
-                <Scissors className="w-4 h-4 mr-2" />
-                Características:
-              </h3>
-              <ul className="text-light-gray space-y-2">
-                <li>• Tecidos premium importados</li>
-                <li>• Confecção 100% sob medida</li>
-                <li>• Acabamento artesanal</li>
-                <li className="flex items-center">
-                  <Clock className="w-4 h-4 mr-2 text-gold" />
-                  Tempo de confecção: 15-20 dias
-                </li>
-              </ul>
-            </div>
             
             <div className="mb-8">
               <h3 className="font-semibold text-gold mb-3 flex items-center">
