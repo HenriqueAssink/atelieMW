@@ -84,7 +84,7 @@ export default function Home() {
               <div className="text-center">
                 <Link href="/produtos">
                   <Button size="lg" className="bg-gold text-charcoal hover:bg-yellow-300 font-semibold text-lg px-8 py-4">
-                    Ver Todos os Produtos
+                    Ver Todos oss Produtos
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
