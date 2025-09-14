@@ -128,7 +128,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to fetch products" });
     }
   });
-  app.get("/api/admin/products", authenticateAdmin, async (req, res) => {
+  
+  app.get("/api/admin/products", async (req, res) => {
   try {
     const products = await storage.getAllProducts();
     res.json(products);

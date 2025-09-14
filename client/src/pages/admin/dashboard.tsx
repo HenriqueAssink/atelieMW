@@ -23,7 +23,7 @@ export default function AdminDashboard() {
   const [isProductFormOpen, setIsProductFormOpen] = useState(false);
 
   const { data: products = [] } = useQuery<Product[]>({
-    queryKey: ["/api/products"],
+    queryKey: ["/api/admin/products"],
   });
 
   const { data: categories = [] } = useQuery<Category[]>({
