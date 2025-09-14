@@ -112,8 +112,8 @@ export class DatabaseStorage implements IStorage {
 
   async getFeaturedProducts(): Promise<Product[]> {
     return await db.select().from(products)
-      .where(eq(products.featured, true) && eq(products.active, true))
-      .orderBy(desc(products.createdAt));
+      .where(eq(products.featured, true))
+      .orderBy(desc(products.name));
   }
 
   async createProduct(product: InsertProduct): Promise<Product> {
